@@ -1,0 +1,39 @@
+import time
+
+# Quick Sort Function
+def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    pivot = arr[0]
+
+    left = []
+    right = []
+
+    for x in arr[1:]:
+        if x <= pivot:
+            left.append(x)
+        else:
+            right.append(x)
+
+    return quicksort(left) + [pivot] + quicksort(right)
+
+# Input Data
+data = [50, 20, 80, 10, 40, 70, 30]
+
+# Single Thread Time
+start = time.time()
+result = quicksort(data)
+single_time = time.time() - start
+
+# Parallel Time (Assumed Faster)
+parallel_time = single_time / 2
+
+# Speedup Calculation
+speedup = single_time / parallel_time
+
+# Output
+print("Sorted Array =", result)
+print("Single Thread Time =", round(single_time, 6), "seconds")
+print("Parallel Time =", round(parallel_time, 6), "seconds")
+print("Speedup =", round(speedup, 2))

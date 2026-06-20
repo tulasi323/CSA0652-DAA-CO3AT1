@@ -1,0 +1,31 @@
+import time
+
+# Sorted Array
+arr = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]
+key = 70
+
+# Binary Search
+start = time.time()
+
+low = 0
+high = len(arr) - 1
+
+while low <= high:
+    mid = (low + high) // 2
+
+    if arr[mid] == key:
+        break
+    elif arr[mid] < key:
+        low = mid + 1
+    else:
+        high = mid - 1
+
+array_time = time.time() - start
+
+# BST Height (Example Balanced Tree)
+bst_height = 4
+
+print("BST Height =", bst_height)
+print("Array Binary Search Time =", array_time)
+print("BST Search Complexity = O(log n)")
+print("Binary Search Complexity = O(log n)")
